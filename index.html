@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marketing para Emprendedores — CDC San Blas</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 :root {
   /* Paleta Voxly */
@@ -582,6 +584,266 @@ body {
 .tip h4 { font-size: .9rem; font-weight: 800; margin-bottom: .3rem; color: var(--deep); }
 .tip p  { font-size: .84rem; color: var(--midnight); line-height: 1.5; opacity: .88; }
 
+/* ===== VARIABLES EXTRA (colores de precio — nuevas) ===== */
+:root {
+  --px-amarillo:      #F9A825;
+  --px-amarillo-soft: #FFF3CC;
+  --px-azul:          #1976D2;
+  --px-azul-soft:     #BBDEFB;
+}
+
+/* ===== BOTÓN DE DESCARGA PDF ===== */
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: var(--midnight);
+  color: white;
+  padding: .75rem 1.6rem;
+  border-radius: 25px;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+}
+.pdf-btn:hover { background: var(--deep); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.pdf-btn:disabled { opacity: .65; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ===== ETIQUETA BONUS EN EL ENCABEZADO DE SECCIÓN ===== */
+.sec-label.bonus {
+  background: var(--light);
+  color: var(--deep);
+}
+
+/* ===== LEYENDA DE PRECIOS ===== */
+.legend {
+  background: white;
+  border-radius: var(--radius-sm);
+  padding: .9rem 1.1rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  align-items: center;
+  font-size: .8rem;
+}
+.legend-label { font-weight: 800; color: var(--midnight); font-size: .78rem; }
+.legend-item { display: inline-flex; align-items: center; gap: .35rem; color: var(--gris-text); }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.legend-dot.free     { background: var(--verde); }
+.legend-dot.freemium { background: var(--px-amarillo); }
+.legend-dot.req-card { background: var(--px-azul); }
+
+/* ===== TABS POR NIVEL ===== */
+.level-tabs {
+  display: flex;
+  gap: .5rem;
+  margin-bottom: 1.8rem;
+  background: white;
+  padding: .5rem;
+  border-radius: 50px;
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.level-tabs::-webkit-scrollbar { display: none; }
+.level-tab {
+  flex: 1;
+  min-width: 130px;
+  padding: .85rem 1.2rem;
+  border: none;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--gris-text);
+  cursor: pointer;
+  border-radius: 40px;
+  transition: all .25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  white-space: nowrap;
+}
+.level-tab:hover { color: var(--core); }
+.level-tab.active {
+  background: var(--midnight);
+  color: white;
+  box-shadow: 0 4px 15px rgba(38,33,92,0.3);
+}
+.level-emoji { font-size: 1.1rem; }
+
+/* ===== PANEL DE NIVEL ===== */
+.level-panel { display: none; animation: fadeInLevel .35s ease; }
+.level-panel.active { display: block; }
+@keyframes fadeInLevel {
+  from { opacity:0; transform: translateY(8px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+.level-intro {
+  background: linear-gradient(135deg, var(--deep), var(--core));
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  color: white;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.level-intro::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 100px; height: 100px;
+  background: var(--light);
+  border-radius: 50%;
+  opacity: .15;
+}
+.level-intro-label {
+  font-size: .7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  opacity: .85;
+  margin-bottom: .5rem;
+  position: relative;
+}
+.level-intro h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  margin-bottom: .5rem;
+  position: relative;
+}
+.level-intro p { font-size: .9rem; opacity: .9; line-height: 1.5; position: relative; }
+
+/* ===== TARJETA DE HERRAMIENTA ===== */
+.tool-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 1.3rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--mid);
+  transition: all .25s;
+}
+.tool-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.tool-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .8rem;
+  margin-bottom: .6rem;
+  flex-wrap: wrap;
+}
+.tool-title { display: flex; align-items: center; gap: .6rem; }
+.tool-icon  { font-size: 1.6rem; }
+.tool-name  { font-size: 1.05rem; font-weight: 800; color: var(--midnight); }
+.tool-price {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .25rem .7rem;
+  border-radius: 15px;
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  flex-shrink: 0;
+}
+.tool-price.free     { background: var(--verde-soft); color: var(--verde); }
+.tool-price.freemium { background: var(--px-amarillo-soft); color: var(--px-amarillo); }
+.tool-price.card     { background: var(--px-azul-soft); color: var(--px-azul); }
+.tool-value {
+  font-size: .9rem;
+  color: var(--midnight);
+  line-height: 1.55;
+  margin-bottom: .9rem;
+  font-weight: 500;
+}
+.tool-tutorial {
+  background: var(--blanco);
+  border-radius: var(--radius-sm);
+  padding: .9rem 1rem;
+  margin-bottom: .8rem;
+}
+.tool-tutorial-label {
+  font-size: .7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--deep);
+  margin-bottom: .35rem;
+}
+.tool-steps { font-size: .85rem; color: var(--midnight); line-height: 1.55; }
+.tool-steps strong { color: var(--core); font-weight: 700; }
+.tool-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  color: var(--core);
+  text-decoration: none;
+  font-size: .85rem;
+  font-weight: 700;
+  transition: color .2s;
+}
+.tool-link:hover { color: var(--deep); }
+.tool-link::after { content: '→'; transition: transform .2s; }
+.tool-link:hover::after { transform: translateX(3px); }
+
+/* ===== CASO PRÁCTICO ===== */
+.case-study {
+  background: linear-gradient(135deg, var(--mid), var(--core));
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  color: white;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+.case-study::before {
+  content: '💡';
+  position: absolute;
+  top: 1rem; right: 1rem;
+  font-size: 2rem;
+  opacity: .25;
+}
+.case-label {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  padding: .25rem .7rem;
+  border-radius: 12px;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  margin-bottom: .6rem;
+  backdrop-filter: blur(4px);
+}
+.case-title { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 800; margin-bottom: .6rem; }
+.case-text  { font-size: .88rem; line-height: 1.6; opacity: .95; }
+.case-text em {
+  background: rgba(255,255,255,.18);
+  padding: 0 4px;
+  border-radius: 3px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ===== RESPONSIVE RECURSOS ===== */
+@media(max-width:500px) {
+  .level-tabs  { border-radius: 30px; }
+  .level-tab   { min-width: 110px; padding: .7rem .8rem; font-size: .8rem; }
+  .tool-header { flex-direction: column; align-items: flex-start; }
+}
+
 /* FOOTER */
 .footer {
   background: var(--midnight);
@@ -641,6 +903,7 @@ body {
     <button class="nav-btn" onclick="go('ej1')"><span class="nav-num">3</span> Mi Cliente</button>
     <button class="nav-btn" onclick="go('ej2')"><span class="nav-num">4</span> WhatsApp</button>
     <button class="nav-btn" onclick="go('ej3')"><span class="nav-num">5</span> Vitrina</button>
+    <button class="nav-btn" onclick="go('recursos')"><span class="nav-num">✨</span> Recursos</button>
   </div>
 </nav>
 
@@ -932,6 +1195,519 @@ body {
   </div>
 </div>
 
+<!-- ============ 6. RECURSOS ============ -->
+<div class="section" id="recursos">
+  <div class="sec-header">
+    <div class="sec-label bonus">Bonus · Para llevar a casa</div>
+    <h2 class="sec-title">Recursos y herramientas</h2>
+    <p class="sec-desc">Herramientas digitales organizadas por nivel. Desde lo más básico hasta lo más avanzado con IA. Todas tienen opción gratis para empezar.</p>
+  </div>
+
+  <button class="pdf-btn" id="pdfBtn" onclick="downloadPDF()">
+    ⬇ Descargar guía completa en PDF
+  </button>
+
+  <!-- Leyenda de precios -->
+  <div class="legend">
+    <span class="legend-label">Leyenda:</span>
+    <span class="legend-item"><span class="legend-dot free"></span>Gratis total</span>
+    <span class="legend-item"><span class="legend-dot freemium"></span>Freemium (versión gratis útil)</span>
+    <span class="legend-item"><span class="legend-dot req-card"></span>Requiere tarjeta</span>
+  </div>
+
+  <!-- Tabs por nivel -->
+  <div class="level-tabs">
+    <button class="level-tab active" onclick="showLevel('n1', event)">
+      <span class="level-emoji">🌱</span> Nivel 1 · Básico
+    </button>
+    <button class="level-tab" onclick="showLevel('n2', event)">
+      <span class="level-emoji">🌿</span> Nivel 2 · Intermedio
+    </button>
+    <button class="level-tab" onclick="showLevel('n3', event)">
+      <span class="level-emoji">🚀</span> Nivel 3 · Con IA
+    </button>
+  </div>
+
+  <!-- ============ NIVEL 1 ============ -->
+  <div class="level-panel active" id="n1">
+    <div class="level-intro">
+      <div class="level-intro-label">Nivel 1 · Arranca hoy</div>
+      <h3>Lo esencial para empezar ya</h3>
+      <p>Herramientas gratis, en español y fáciles de usar. Si nunca has vendido por redes, empieza aquí. En un día puedes tener todo listo.</p>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-title"><span class="tool-icon">💬</span><span class="tool-name">WhatsApp Business</span></div>
+        <span class="tool-price free">● Gratis</span>
+      </div>
+      <p class="tool-value">Convierte tu WhatsApp normal en una tienda: catálogo de productos con fotos y precios, respuestas automáticas y mensaje de bienvenida para que te veas más profesional.</p>
+      <div class="tool-tutorial">
+        <div class="tool-tutorial-label">Cómo empezar</div>
+        <div class="tool-steps"><strong>1.</strong> Descarga la app desde Play Store · <strong>2.</strong> Usa tu mismo número · <strong>3.</strong> Sube tu catálogo (foto + precio + descripción) · <strong>4.</strong> Activa mensaje de bienvenida</div>
+      </div>
+      <a href="https://business.whatsapp.com/" target="_blank" class="tool-link">Ir a WhatsApp Business</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-title"><span class="tool-icon">🎨</span><span class="tool-name">Canva</span></div>
+        <span class="tool-price freemium">◐ Freemium</span>
+      </div>
+      <p class="tool-value">Diseña publicaciones, logos y volantes profesionales sin saber nada de diseño. Miles de plantillas gratis en español que solo cambias de texto y color.</p>
+      <div class="tool-tutorial">
+        <div class="tool-tutorial-label">Cómo empezar</div>
+        <div class="tool-steps"><strong>1.</strong> Crea cuenta gratis con tu correo · <strong>2.</strong> Busca "publicación Instagram" o "flyer" · <strong>3.</strong> Elige una plantilla · <strong>4.</strong> Cambia textos, colores y fotos · <strong>5.</strong> Descarga</div>
+      </div>
+      <a href="https://www.canva.com/" target="_blank" class="tool-link">Ir a Canva</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-title"><span class="tool-icon">🏪</span><span class="tool-name">Facebook Marketplace</span></div>
+        <span class="tool-price free">● Gratis</span>
+      </div>
+      <p class="tool-value">Vende a personas cerca de tu zona sin pagar nada. Miles de personas usan Marketplace todos los días para comprar productos locales.</p>
+      <div class="tool-tutorial">
+        <div class="tool-tutorial-label">Cómo empezar</div>
+        <div class="tool-steps"><strong>1.</strong> Abre Facebook · <strong>2.</strong> Entra al menú y busca "Marketplace" · <strong>3.</strong> Toca "Crear publicación" · <strong>4.</strong> Sube mínimo 3 fotos, precio y descripción clara</div>
+      </div>
+      <a href="https://www.facebook.com/marketplace/" target="_blank" class="tool-link">Ir a Marketplace</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-title"><span class="tool-icon">✂️</span><span class="tool-name">Remove.bg</span></div>
+        <span class="tool-price freemium">◐ Freemium</span>
+      </div>
+      <p class="tool-value">Quita el fondo de tus fotos de producto en un clic. Así tus fotos se ven limpias y profesionales aunque la hayas tomado en tu casa.</p>
+      <div class="tool-tutorial">
+        <div class="tool-tutorial-label">Cómo empezar</div>
+        <div class="tool-steps"><strong>1.</strong> Entra a remove.bg (sin registro) · <strong>2.</strong> Sube tu foto · <strong>3.</strong> Espera 5 segundos · <strong>4.</strong> Descarga la versión gratis (calidad baja) o paga una vez para alta calidad</div>
+      </div>
+      <a href="https://www.remove.bg/" target="_blank" class="tool-link">Ir a Remove.bg</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-title"><span class="tool-icon">📸</span><span class="tool-name">Snapseed</span></div>
+        <span class="tool-price free">● Gratis</span>
+      </div>
+      <p class="tool-value">Edita fotos desde tu celular como un profesional. Arregla luz, color y detalles sin necesidad de computador.</p>
+      <div class="tool-tutorial">
+        <div class="tool-tutorial-label">Cómo empezar</div>
+        <div class="tool-steps"><strong>1.</strong> Instala desde Play Store o App Store · <strong>2.</strong> Abre tu foto · <strong>3.</strong> Usa "Retoque" para brillo y contraste · <strong>4.</strong> Usa "Selectivo" para iluminar el producto · <strong>5.</strong> Guarda</div>
+      </div>
+      <a href="https://play.google.com/store/apps/details?id=com.niksoftware.snapseed" target="_blank" class="tool-link">Descargar Snapseed</a>
+    </div>
+
+    <div class="case-study">
+      <div class="case-label">Caso práctico</div>
+      <div class="case-title">Imagina a Marta, que teje bufandas</div>
+      <p class="case-text">Marta tomaba fotos de sus bufandas sobre la cama con la luz del bombillo. Después del taller, descargó <em>WhatsApp Business</em> y organizó su catálogo con 10 productos. Usó <em>Canva</em> para hacer una imagen de portada con su nombre. Aprendió a tomar fotos junto a la ventana y con <em>Remove.bg</em> les quitó el fondo. En una semana, su WhatsApp se ve como una tienda real y las clientas se animan más a escribir.</p>
+    </div>
+  </div>
+
+  <!-- ============ NIVEL 2 ============ -->
+  <div class="level-panel" id="n2">
+    <div class="level-intro">
+      <div class="level-intro-label">Nivel 2 · El siguiente paso</div>
+      <h3>Crece y organiza tu negocio</h3>
+      <p>Ya manejas lo básico. Ahora es momento de aparecer en Google, programar tus publicaciones y aprovechar más canales. Requiere un poco más de aprendizaje, pero vale la pena.</p>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-title"><span class="tool-icon">🔗</span><span class="tool-name">Linktree</span></div>
+        <span class="tool-price freemium">◐ Freemium</span>
+      </div>
+      <p class="tool-value">Un solo link que reúne TODOS tus contactos: WhatsApp, Facebook, catálogo, ubicación, reseñas. Perfecto para poner en tu biografía de redes.</p>
+      <div class="tool-tutorial">
+        <div class="tool-tutorial-label">Cómo empezar</div>
+        <div class="tool-steps"><strong>1.</strong> Crea cuenta gratis · <strong>2.</strong> Agrega tus enlaces (WhatsApp, redes, ubicación) · <strong>3.</strong> Personaliza colores y foto · <strong>4.</strong> Copia tu link único y úsalo en todas tus redes</div>
+      </div>
+      <a href="https://linktr.ee/" target="_blank" class="tool-link">Ir a Linktree</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-title"><span class="tool-icon">📅</span><span class="tool-name">Meta Business Suite</span></div>
+        <span class="tool-price free">● Gratis</span>
+      </div>
+      <p class="tool-value">Programa tus publicaciones de Facebook e Instagram con anticipación. Dedica una hora a la semana y publicas todos los días automáticamente.</p>
+      <div class="tool-tutorial">
+        <div class="tool-tutorial-label">Cómo empezar</div>
+        <div class="tool-steps"><strong>1.</strong> Entra con tu cuenta de Facebook · <strong>2.</strong> Conecta tu página · <strong>3.</strong> Crea publicación · <strong>4.</strong> Elige día y hora · <strong>5.</strong> Listo, se publica sola</div>
+      </div>
+      <a href="https://business.facebook.com/" target="_blank" class="tool-link">Ir a Meta Business Suite</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-title"><span class="tool-icon">📍</span><span class="tool-name">Google Mi Negocio</span></div>
+        <span class="tool-price free">● Gratis</span>
+      </div>
+      <p class="tool-value">Aparece en Google Maps cuando alguien busca tu tipo de negocio en tu zona. Es de las formas más poderosas de atraer clientes nuevos sin pagar publicidad.</p>
+      <div class="tool-tutorial">
+        <div class="tool-tutorial-label">Cómo empezar</div>
+        <div class="tool-steps"><strong>1.</strong> Regístrate con tu Gmail · <strong>2.</strong> Agrega nombre, dirección y categoría · <strong>3.</strong> Verifica por correo postal o teléfono · <strong>4.</strong> Sube fotos, horario y productos · <strong>5.</strong> Pide reseñas a tus clientes</div>
+      </div>
+      <a href="https://business.google.com/" target="_blank" class="tool-link">Ir a Google Mi Negocio</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-title"><span class="tool-icon">🎬</span><span class="tool-name">CapCut</span></div>
+        <span class="tool-price freemium">◐ Freemium</span>
+      </div>
+      <p class="tool-value">Edita videos cortos para WhatsApp, Facebook o TikTok con efectos, música y textos. Es lo que usan los creadores de contenido más famosos.</p>
+      <div class="tool-tutorial">
+        <div class="tool-tutorial-label">Cómo empezar</div>
+        <div class="tool-steps"><strong>1.</strong> Instala la app · <strong>2.</strong> "Nuevo proyecto" e importa tu video · <strong>3.</strong> Corta las partes que sobran · <strong>4.</strong> Agrega música de su biblioteca gratis · <strong>5.</strong> Exporta en alta calidad</div>
+      </div>
+      <a href="https://www.capcut.com/" target="_blank" class="tool-link">Ir a CapCut</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-title"><span class="tool-icon">📧</span><span class="tool-name">Mailchimp</span></div>
+        <span class="tool-price card">◆ Requiere tarjeta</span>
+      </div>
+      <p class="tool-value">Envía boletines por correo a tus clientes frecuentes para anunciar promociones o productos nuevos. Hasta 500 contactos gratis, pero piden tarjeta al registrarte.</p>
+      <div class="tool-tutorial">
+        <div class="tool-tutorial-label">Cómo empezar</div>
+        <div class="tool-steps"><strong>1.</strong> Crea cuenta (pedirá tarjeta para verificación) · <strong>2.</strong> Importa correos de tus clientes · <strong>3.</strong> Diseña el boletín con una plantilla · <strong>4.</strong> Envía a toda tu lista de una vez</div>
+      </div>
+      <a href="https://mailchimp.com/" target="_blank" class="tool-link">Ir a Mailchimp</a>
+    </div>
+
+    <div class="case-study">
+      <div class="case-label">Caso práctico</div>
+      <div class="case-title">Imagina a Camila, que hace piñatas personalizadas</div>
+      <p class="case-text">Camila ya tenía su WhatsApp Business funcionando, pero quería llegar a más gente. Registró su negocio en <em>Google Mi Negocio</em> con fotos de sus mejores piñatas. A los dos meses, cuando alguien busca "piñatas personalizadas" en su zona, aparece ella. Usa <em>Linktree</em> en su biografía de Facebook para que clientes nuevos accedan rápido a WhatsApp y catálogo. Con <em>Meta Business Suite</em> programa una publicación cada día sin tener que estar pendiente.</p>
+    </div>
+  </div>
+
+  <!-- ============ NIVEL 3 ============ -->
+  <div class="level-panel" id="n3">
+    <div class="level-intro">
+      <div class="level-intro-label">Nivel 3 · El futuro ya llegó</div>
+      <h3>Aprovecha la Inteligencia Artificial</h3>
+      <p>La IA ya no es ciencia ficción. Herramientas gratis que te ayudan a escribir, diseñar, crear portafolios y generar imágenes. Cosas que antes costaban mucho, hoy las haces en minutos.</p>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-title"><span class="tool-icon">🤖</span><span class="tool-name">ChatGPT / Claude</span></div>
+        <span class="tool-price freemium">◐ Freemium</span>
+      </div>
+      <p class="tool-value">Tu asistente personal 24/7. Te escribe descripciones de productos, responde clientes difíciles, te da ideas de contenido y resuelve dudas sobre tu negocio.</p>
+      <div class="tool-tutorial">
+        <div class="tool-tutorial-label">Cómo empezar</div>
+        <div class="tool-steps"><strong>1.</strong> Crea cuenta gratis · <strong>2.</strong> Escribe algo como: "Soy [tu negocio] y vendo [producto]. Escríbeme 5 descripciones cortas para WhatsApp" · <strong>3.</strong> Copia la que más te guste · <strong>4.</strong> Pide ajustes: "Hazlo más corto", "más emocional", etc.</div>
+      </div>
+      <a href="https://claude.ai/" target="_blank" class="tool-link">Ir a Claude</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-title"><span class="tool-icon">🎴</span><span class="tool-name">Gamma</span></div>
+        <span class="tool-price freemium">◐ Freemium</span>
+      </div>
+      <p class="tool-value">Crea presentaciones y portafolios profesionales describiendo lo que quieres. La IA los diseña por ti en segundos. Perfecto para mostrar tu negocio a clientes grandes o distribuidores.</p>
+      <div class="tool-tutorial">
+        <div class="tool-tutorial-label">Cómo empezar</div>
+        <div class="tool-steps"><strong>1.</strong> Crea cuenta gratis · <strong>2.</strong> "Nueva presentación" · <strong>3.</strong> Escribe: "Portafolio de mis productos artesanales de cuero" · <strong>4.</strong> Gamma arma todo · <strong>5.</strong> Edita los textos y agrega tus fotos</div>
+      </div>
+      <a href="https://gamma.app/" target="_blank" class="tool-link">Ir a Gamma</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-title"><span class="tool-icon">🖼️</span><span class="tool-name">Ideogram</span></div>
+        <span class="tool-price freemium">◐ Freemium</span>
+      </div>
+      <p class="tool-value">Genera imágenes originales para tus publicaciones. Útil cuando no tienes foto de algo o necesitas una imagen creativa para redes.</p>
+      <div class="tool-tutorial">
+        <div class="tool-tutorial-label">Cómo empezar</div>
+        <div class="tool-steps"><strong>1.</strong> Crea cuenta gratis · <strong>2.</strong> Describe lo que quieres: "logo minimalista de chocolates artesanales color café" · <strong>3.</strong> Elige entre las opciones · <strong>4.</strong> Descarga (tienes 40 imágenes gratis al día)</div>
+      </div>
+      <a href="https://ideogram.ai/" target="_blank" class="tool-link">Ir a Ideogram</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-title"><span class="tool-icon">🎙️</span><span class="tool-name">ElevenLabs</span></div>
+        <span class="tool-price freemium">◐ Freemium</span>
+      </div>
+      <p class="tool-value">Convierte texto en audio con voces que suenan reales. Ideal para videos, reels o audios promocionales profesionales sin grabar tú misma.</p>
+      <div class="tool-tutorial">
+        <div class="tool-tutorial-label">Cómo empezar</div>
+        <div class="tool-steps"><strong>1.</strong> Crea cuenta gratis · <strong>2.</strong> Pega tu texto en español · <strong>3.</strong> Elige una voz (tienes varias gratis) · <strong>4.</strong> Descarga el audio · <strong>5.</strong> Úsalo en tus videos de CapCut</div>
+      </div>
+      <a href="https://elevenlabs.io/" target="_blank" class="tool-link">Ir a ElevenLabs</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-title"><span class="tool-icon">🔍</span><span class="tool-name">Perplexity</span></div>
+        <span class="tool-price freemium">◐ Freemium</span>
+      </div>
+      <p class="tool-value">Como Google pero con IA: te responde con fuentes verificadas. Perfecta para investigar tendencias, precios del mercado o qué está pasando en tu sector.</p>
+      <div class="tool-tutorial">
+        <div class="tool-tutorial-label">Cómo empezar</div>
+        <div class="tool-steps"><strong>1.</strong> Entra sin registrarte (o crea cuenta para historial) · <strong>2.</strong> Pregunta: "¿Qué colores están de moda en piñatas 2026?" · <strong>3.</strong> Lee la respuesta con fuentes · <strong>4.</strong> Usa esa info para tus productos o publicaciones</div>
+      </div>
+      <a href="https://www.perplexity.ai/" target="_blank" class="tool-link">Ir a Perplexity</a>
+    </div>
+
+    <div class="case-study">
+      <div class="case-label">Caso práctico</div>
+      <div class="case-title">Imagina a Julián, que confecciona ropa deportiva</div>
+      <p class="case-text">Julián quería crecer pero no sabía escribir descripciones "bonitas". Usó <em>Claude</em> para generar 10 descripciones diferentes de sus pantalonetas y eligió las que más le gustaron. Con <em>Gamma</em> creó un portafolio digital profesional en 5 minutos para enviar a posibles distribuidores. Cuando no tenía foto de un producto nuevo, usó <em>Ideogram</em> para generar imágenes conceptuales para sus publicaciones. Todo gratis, todo en un fin de semana.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONTENIDO OCULTO PARA PDF ===== -->
+<div id="pdf-content" style="display:none;position:fixed;left:-9999px;top:0;width:794px;background:#ffffff;font-family:'DM Sans',Arial,sans-serif;color:#26215C;">
+
+  <!-- PORTADA -->
+  <div style="background:linear-gradient(135deg,#1A1645 0%,#26215C 50%,#3C3489 100%);padding:3rem 2.5rem 3.5rem;position:relative;overflow:hidden;">
+    <div style="position:absolute;width:220px;height:220px;border-radius:50%;background:#7F77DD;opacity:.1;top:-80px;right:-60px;"></div>
+    <div style="font-size:1.8rem;font-weight:800;color:white;letter-spacing:-.5px;margin-bottom:.2rem;">vox<span style="color:#7F77DD;">ly</span></div>
+    <div style="font-size:.6rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#AFA9EC;margin-bottom:2.2rem;">TECH · IA · MARKETING</div>
+    <div style="display:inline-block;background:rgba(255,255,255,.12);color:#EEEDFE;padding:.3rem .9rem;border-radius:20px;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:1.2rem;border:1px solid rgba(255,255,255,.18);">Escuela de Emprendimiento · CDC San Blas</div>
+    <div style="font-size:2.8rem;font-weight:900;color:white;line-height:1.05;margin-bottom:.4rem;">Marketing</div>
+    <div style="font-size:2.8rem;font-weight:900;color:#7F77DD;line-height:1.05;margin-bottom:1.2rem;">para tu negocio</div>
+    <div style="color:rgba(255,255,255,.78);font-size:.95rem;font-weight:500;line-height:1.5;max-width:480px;">Guía completa del taller · Del marketing tradicional al digital usando las herramientas que ya tienes en tu celular.</div>
+    <div style="margin-top:1.8rem;color:#AFA9EC;font-size:.78rem;font-weight:600;">Bogotá · 2026</div>
+  </div>
+
+  <!-- SECCIÓN 1: MARKETING -->
+  <div style="padding:2.2rem 2.5rem;border-bottom:3px solid #EEECFB;">
+    <div style="display:inline-block;background:#E8E6FB;color:#3C3489;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:.25rem .75rem;border-radius:15px;margin-bottom:.8rem;">Parte 1</div>
+    <div style="font-size:1.9rem;font-weight:900;color:#26215C;margin-bottom:1.5rem;line-height:1.15;">¿Qué es Marketing?</div>
+
+    <div style="background:#F7F6FF;border-left:4px solid #7F77DD;border-radius:12px;padding:1.2rem;margin-bottom:1.1rem;">
+      <div style="font-size:.98rem;font-weight:800;margin-bottom:.4rem;color:#26215C;">Marketing en una frase</div>
+      <div style="font-size:.87rem;color:#5A5680;line-height:1.6;">"Marketing es lograr que la persona correcta se entere de que tú tienes lo que ella necesita."</div>
+      <div style="font-size:.87rem;color:#5A5680;line-height:1.6;margin-top:.4rem;">No es manipular, no es engañar. Es <strong style="color:#26215C;">conectar</strong> tu producto con quien lo necesita.</div>
+    </div>
+
+    <div style="font-size:.95rem;font-weight:800;margin-bottom:.4rem;color:#26215C;">Las 4P del Marketing</div>
+    <div style="font-size:.83rem;color:#5A5680;margin-bottom:.8rem;">Todo negocio, grande o pequeño, tiene estos 4 elementos:</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.2rem;">
+      <div style="background:#EAE8FB;border-radius:10px;padding:1rem;text-align:center;">
+        <div style="font-size:1.9rem;font-weight:900;color:#534AB7;line-height:1;">P</div>
+        <div style="font-size:.83rem;font-weight:700;margin:.25rem 0 .2rem;color:#26215C;">Producto</div>
+        <div style="font-size:.76rem;color:#5A5680;">¿Qué vendes? ¿Qué problema resuelve?</div>
+      </div>
+      <div style="background:#DDD9F8;border-radius:10px;padding:1rem;text-align:center;">
+        <div style="font-size:1.9rem;font-weight:900;color:#3C3489;line-height:1;">P</div>
+        <div style="font-size:.83rem;font-weight:700;margin:.25rem 0 .2rem;color:#26215C;">Precio</div>
+        <div style="font-size:.76rem;color:#5A5680;">¿Cuánto cobras? ¿Es justo para tu cliente y para ti?</div>
+      </div>
+      <div style="background:#E8E6FB;border-radius:10px;padding:1rem;text-align:center;">
+        <div style="font-size:1.9rem;font-weight:900;color:#7F77DD;line-height:1;">P</div>
+        <div style="font-size:.83rem;font-weight:700;margin:.25rem 0 .2rem;color:#26215C;">Plaza</div>
+        <div style="font-size:.76rem;color:#5A5680;">¿Dónde vendes? ¿Tu barrio, ferias, por WhatsApp?</div>
+      </div>
+      <div style="background:#EEEDFE;border-radius:10px;padding:1rem;text-align:center;">
+        <div style="font-size:1.9rem;font-weight:900;color:#26215C;line-height:1;">P</div>
+        <div style="font-size:.83rem;font-weight:700;margin:.25rem 0 .2rem;color:#26215C;">Promoción</div>
+        <div style="font-size:.76rem;color:#5A5680;">¿Cómo se entera la gente? ¿Voz a voz, redes, volantes?</div>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#EEEDFE,#DDD9F8);border-radius:12px;padding:1.1rem;margin-bottom:1.1rem;border:1.5px solid #DDD9F8;">
+      <div style="font-size:.87rem;font-weight:800;margin-bottom:.3rem;color:#3C3489;">Ejemplo: Chocolates Chavita</div>
+      <div style="font-size:.83rem;color:#26215C;line-height:1.55;"><strong>Producto:</strong> Bombones, galletas y postres artesanales · <strong>Precio:</strong> Competitivo para regalos · <strong>Plaza:</strong> San Blas, ferias, WhatsApp · <strong>Promoción:</strong> Voz a voz y estados de WhatsApp</div>
+    </div>
+
+    <div style="background:#F7F6FF;border-left:4px solid #534AB7;border-radius:12px;padding:1.2rem;">
+      <div style="font-size:.98rem;font-weight:800;margin-bottom:.4rem;color:#26215C;">¿Por qué importa esto para MI negocio?</div>
+      <div style="font-size:.87rem;color:#5A5680;line-height:1.6;">Muchos emprendedores tienen un gran producto pero pocas ventas. Porque les falta trabajar las otras 3 P: no tienen claro su precio, no saben dónde encontrar clientes, o nadie sabe que existen.</div>
+      <div style="font-size:.87rem;color:#5A5680;line-height:1.6;margin-top:.4rem;"><strong style="color:#26215C;">El marketing no es un gasto, es una inversión.</strong> Y la buena noticia es que hoy se puede hacer gratis.</div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2: DIGITAL -->
+  <div style="padding:2.2rem 2.5rem;border-bottom:3px solid #EEECFB;">
+    <div style="display:inline-block;background:#EEEDFE;color:#534AB7;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:.25rem .75rem;border-radius:15px;border:1.5px solid #AFA9EC;margin-bottom:.8rem;">Parte 2</div>
+    <div style="font-size:1.9rem;font-weight:900;color:#26215C;margin-bottom:.5rem;line-height:1.15;">Del volante al celular</div>
+    <div style="font-size:.9rem;color:#5A5680;margin-bottom:1.4rem;line-height:1.55;">Marketing digital es hacer lo mismo de siempre, pero con las herramientas que ya tienes en el bolsillo.</div>
+
+    <div style="display:grid;grid-template-columns:1fr 50px 1fr;gap:.7rem;align-items:center;margin-bottom:1.4rem;">
+      <div style="background:white;border-radius:12px;padding:1.1rem;border:1.5px solid #EEECFB;">
+        <div style="font-size:.88rem;font-weight:800;margin-bottom:.5rem;color:#26215C;">Marketing Tradicional</div>
+        <div style="font-size:.8rem;color:#5A5680;padding:.18rem 0;">📰 Volantes y tarjetas</div>
+        <div style="font-size:.8rem;color:#5A5680;padding:.18rem 0;">📢 Perifoneo</div>
+        <div style="font-size:.8rem;color:#5A5680;padding:.18rem 0;">🗣️ Voz a voz presencial</div>
+        <div style="font-size:.8rem;color:#5A5680;padding:.18rem 0;">🏪 Vitrina física</div>
+        <div style="font-size:.8rem;color:#5A5680;padding:.18rem 0;">💰 Cuesta plata</div>
+      </div>
+      <div style="font-size:1.4rem;font-weight:900;color:#534AB7;text-align:center;">VS</div>
+      <div style="background:white;border-radius:12px;padding:1.1rem;border:2px solid #DDD9F8;">
+        <div style="font-size:.88rem;font-weight:800;margin-bottom:.5rem;color:#534AB7;">Marketing Digital</div>
+        <div style="font-size:.8rem;color:#5A5680;padding:.18rem 0;">📱 Estados de WhatsApp</div>
+        <div style="font-size:.8rem;color:#5A5680;padding:.18rem 0;">📸 Publicaciones en Facebook</div>
+        <div style="font-size:.8rem;color:#5A5680;padding:.18rem 0;">💬 Mensajes directos</div>
+        <div style="font-size:.8rem;color:#5A5680;padding:.18rem 0;">🌐 Tu perfil es tu vitrina</div>
+        <div style="font-size:.8rem;color:#5A5680;padding:.18rem 0;">🆓 ¡Es GRATIS!</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem;margin-bottom:1.2rem;">
+      <div style="background:white;border-radius:12px;padding:1rem;text-align:center;border:1.5px solid #EEECFB;">
+        <div style="font-size:2rem;margin-bottom:.35rem;">💬</div>
+        <div style="font-size:.88rem;font-weight:800;margin-bottom:.25rem;color:#26215C;">WhatsApp</div>
+        <div style="font-size:.76rem;color:#5A5680;line-height:1.4;">Estados, listas de difusión, catálogo de WhatsApp Business. Tu herramienta #1.</div>
+      </div>
+      <div style="background:white;border-radius:12px;padding:1rem;text-align:center;border:1.5px solid #EEECFB;">
+        <div style="font-size:2rem;margin-bottom:.35rem;">👥</div>
+        <div style="font-size:.88rem;font-weight:800;margin-bottom:.25rem;color:#26215C;">Facebook</div>
+        <div style="font-size:.76rem;color:#5A5680;line-height:1.4;">Grupos del barrio, Marketplace, tu página personal.</div>
+      </div>
+      <div style="background:white;border-radius:12px;padding:1rem;text-align:center;border:1.5px solid #EEECFB;">
+        <div style="font-size:2rem;margin-bottom:.35rem;">📷</div>
+        <div style="font-size:.88rem;font-weight:800;margin-bottom:.25rem;color:#26215C;">Tu cámara</div>
+        <div style="font-size:.76rem;color:#5A5680;line-height:1.4;">Con buena luz y fondo limpio, compites con cualquiera.</div>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#EEEDFE,#DDD9F8);border-radius:12px;padding:1.1rem;border:1.5px solid #DDD9F8;">
+      <div style="font-size:.87rem;font-weight:800;margin-bottom:.3rem;color:#3C3489;">Dato clave</div>
+      <div style="font-size:.83rem;color:#26215C;line-height:1.55;">En Colombia, más del 95% de las personas con celular usan WhatsApp. Tu cliente ya está ahí. Solo tienes que aprender a hablarle bien.</div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 3: MI CLIENTE -->
+  <div style="padding:2.2rem 2.5rem;border-bottom:3px solid #EEECFB;">
+    <div style="display:inline-block;background:#D5F0E0;color:#2E8B57;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:.25rem .75rem;border-radius:15px;margin-bottom:.8rem;">Ejercicio 1</div>
+    <div style="font-size:1.9rem;font-weight:900;color:#26215C;margin-bottom:.5rem;line-height:1.15;">Mi Cliente en Una Frase</div>
+    <div style="font-size:.9rem;color:#5A5680;margin-bottom:1.4rem;line-height:1.55;">Si no sabes a quién le vendes, no puedes venderle bien a nadie.</div>
+
+    <div style="background:white;border-left:4px solid #2E8B57;border-radius:12px;padding:1.2rem;margin-bottom:1rem;">
+      <div style="font-size:.98rem;font-weight:800;margin-bottom:.4rem;color:#26215C;">¿Por qué definir tu cliente ideal?</div>
+      <div style="font-size:.87rem;color:#5A5680;line-height:1.6;">Cuando dices "le vendo a todo el mundo", tu mensaje se vuelve genérico y no le llega a nadie con fuerza. Cuando sabes exactamente quién es tu cliente, puedes hablarle directo al corazón.</div>
+    </div>
+
+    <div style="background:#E8E6FB;border:2px dashed #7F77DD;border-radius:10px;padding:1rem;margin-bottom:1rem;font-size:.88rem;line-height:1.65;color:#26215C;">
+      <strong>La fórmula:</strong><br>
+      "Mi cliente ideal es <strong>[tipo de persona]</strong> que busca <strong>[qué necesita]</strong> para <strong>[en qué momento o situación]</strong>"
+    </div>
+
+    <div style="background:#EEECFB;border-left:4px solid #2E8B57;border-radius:10px;padding:.9rem;margin-bottom:.6rem;">
+      <div style="font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#2E8B57;margin-bottom:.3rem;">Ejemplo — Ilusion'S Piñatería</div>
+      <div style="font-size:.84rem;line-height:1.55;color:#26215C;">"Mi cliente ideal son <strong>mamás y papás de niños de 3 a 10 años</strong> que buscan <strong>una piñata personalizada y única</strong> para <strong>la fiesta de cumpleaños de sus hijos</strong>."</div>
+    </div>
+    <div style="background:#EEECFB;border-left:4px solid #2E8B57;border-radius:10px;padding:.9rem;margin-bottom:.6rem;">
+      <div style="font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#2E8B57;margin-bottom:.3rem;">Ejemplo — Luxsany</div>
+      <div style="font-size:.84rem;line-height:1.55;color:#26215C;">"Mi cliente ideal son <strong>mujeres de 25 a 45 años</strong> que buscan <strong>una chaqueta bonita, de calidad y diferente</strong> para <strong>verse bien a diario sin gastar de más</strong>."</div>
+    </div>
+    <div style="background:#EEECFB;border-left:4px solid #2E8B57;border-radius:10px;padding:.9rem;margin-bottom:.6rem;">
+      <div style="font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#2E8B57;margin-bottom:.3rem;">Ejemplo — El surifante vida & arte</div>
+      <div style="font-size:.84rem;line-height:1.55;color:#26215C;">"Mi cliente ideal son <strong>dueños de mascotas</strong> que buscan <strong>snacks naturales y sin químicos</strong> para <strong>premiarlos o complementar su dieta</strong>."</div>
+    </div>
+    <div style="background:#EEECFB;border-left:4px solid #C0392B;border-radius:10px;padding:.9rem;">
+      <div style="font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#C0392B;margin-bottom:.3rem;">Así NO funciona</div>
+      <div style="font-size:.84rem;line-height:1.55;color:#26215C;">"Le vendo a todo el mundo" — Si le hablas a todos, no le hablas a nadie.</div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 4: WHATSAPP -->
+  <div style="padding:2.2rem 2.5rem;border-bottom:3px solid #EEECFB;">
+    <div style="display:inline-block;background:#D5F0E0;color:#2E8B57;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:.25rem .75rem;border-radius:15px;margin-bottom:.8rem;">Ejercicio 2</div>
+    <div style="font-size:1.9rem;font-weight:900;color:#26215C;margin-bottom:.5rem;line-height:1.15;">Mi Mensaje de WhatsApp Perfecto</div>
+    <div style="font-size:.9rem;color:#5A5680;margin-bottom:1.4rem;line-height:1.55;">WhatsApp es tu herramienta de ventas más poderosa. Aprendamos a usarla bien.</div>
+
+    <div style="background:white;border-left:4px solid #2E8B57;border-radius:12px;padding:1.2rem;margin-bottom:1rem;">
+      <div style="font-size:.98rem;font-weight:800;margin-bottom:.6rem;color:#26215C;">Las 4 partes de un mensaje que vende</div>
+      <div style="font-size:.87rem;color:#5A5680;line-height:1.8;">
+        <strong style="color:#26215C;">1. Gancho</strong> — Una pregunta o frase que atrape la atención<br>
+        <strong style="color:#26215C;">2. Oferta</strong> — Qué vendes, en pocas palabras<br>
+        <strong style="color:#26215C;">3. Diferencial</strong> — Por qué comprarte a TI y no a otro<br>
+        <strong style="color:#26215C;">4. Acción</strong> — Cómo contactarte
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#EEEDFE,#DDD9F8);border-radius:12px;padding:1.1rem;margin-bottom:1rem;border:1.5px solid #DDD9F8;">
+      <div style="font-size:.87rem;font-weight:800;margin-bottom:.5rem;color:#3C3489;">Ejemplo aplicado — Chocolates Chavita</div>
+      <div style="font-size:.83rem;color:#26215C;line-height:1.8;">
+        🍫 <em>El regalo que derrite corazones (literal).</em> <span style="color:#7F77DD;font-size:.75rem;">[Gancho]</span><br>
+        <em>Soy Alexandra de Chocolates Chavita. Hago bombones artesanales y personalizados.</em> <span style="color:#7F77DD;font-size:.75rem;">[Oferta]</span><br>
+        <em>✨ Cada detalle es hecho a mano.</em> <span style="color:#7F77DD;font-size:.75rem;">[Diferencial]</span><br>
+        <em>📲 Pide los tuyos al 3XX-XXXXXXX</em> <span style="color:#7F77DD;font-size:.75rem;">[Acción]</span>
+      </div>
+    </div>
+
+    <div style="background:#EEECFB;border-left:4px solid #C0392B;border-radius:10px;padding:.9rem;">
+      <div style="font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#C0392B;margin-bottom:.3rem;">Mensaje que NO vende</div>
+      <div style="font-size:.84rem;line-height:1.55;color:#26215C;">"Hola vendo tortas hagan sus pedidos gracias" — Sin gancho, sin diferencial, sin emoción. Se pierde entre 100 mensajes iguales.</div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 5: VITRINA -->
+  <div style="padding:2.2rem 2.5rem;">
+    <div style="display:inline-block;background:#D5F0E0;color:#2E8B57;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:.25rem .75rem;border-radius:15px;margin-bottom:.8rem;">Ejercicio 3</div>
+    <div style="font-size:1.9rem;font-weight:900;color:#26215C;margin-bottom:.5rem;line-height:1.15;">Mi Vitrina Digital</div>
+    <div style="font-size:.9rem;color:#5A5680;margin-bottom:1.4rem;line-height:1.55;">Tu celular es tu vitrina. Aprende a mostrar tus productos como un profesional sin gastar un peso.</div>
+
+    <div style="background:white;border-left:4px solid #2E8B57;border-radius:12px;padding:1.2rem;margin-bottom:1rem;">
+      <div style="font-size:.98rem;font-weight:800;margin-bottom:.3rem;color:#26215C;">5 tips para mejores fotos con tu celular</div>
+      <div style="font-size:.87rem;color:#5A5680;">No necesitas una cámara costosa ni ser fotógrafo. Solo necesitas estos trucos:</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem;margin-bottom:1.2rem;">
+      <div style="background:white;border-radius:10px;padding:.9rem;text-align:center;border:1.5px solid #EEECFB;">
+        <div style="font-size:1.8rem;margin-bottom:.3rem;">☀️</div>
+        <div style="font-size:.8rem;font-weight:700;margin-bottom:.2rem;color:#26215C;">Luz natural</div>
+        <div style="font-size:.74rem;color:#5A5680;line-height:1.4;">Siempre junto a una ventana. Nunca uses el flash.</div>
+      </div>
+      <div style="background:white;border-radius:10px;padding:.9rem;text-align:center;border:1.5px solid #EEECFB;">
+        <div style="font-size:1.8rem;margin-bottom:.3rem;">🧹</div>
+        <div style="font-size:.8rem;font-weight:700;margin-bottom:.2rem;color:#26215C;">Fondo limpio</div>
+        <div style="font-size:.74rem;color:#5A5680;line-height:1.4;">Tela blanca, mesa despejada o pared lisa.</div>
+      </div>
+      <div style="background:white;border-radius:10px;padding:.9rem;text-align:center;border:1.5px solid #EEECFB;">
+        <div style="font-size:1.8rem;margin-bottom:.3rem;">📐</div>
+        <div style="font-size:.8rem;font-weight:700;margin-bottom:.2rem;color:#26215C;">Acércate</div>
+        <div style="font-size:.74rem;color:#5A5680;line-height:1.4;">Que el producto llene la foto. Nada de fotos lejanas.</div>
+      </div>
+      <div style="background:white;border-radius:10px;padding:.9rem;text-align:center;border:1.5px solid #EEECFB;">
+        <div style="font-size:1.8rem;margin-bottom:.3rem;">🤳</div>
+        <div style="font-size:.8rem;font-weight:700;margin-bottom:.2rem;color:#26215C;">En uso</div>
+        <div style="font-size:.74rem;color:#5A5680;line-height:1.4;">Alguien usándolo, comiéndolo o decorando con él.</div>
+      </div>
+      <div style="background:white;border-radius:10px;padding:.9rem;text-align:center;border:1.5px solid #EEECFB;">
+        <div style="font-size:1.8rem;margin-bottom:.3rem;">📱</div>
+        <div style="font-size:.8rem;font-weight:700;margin-bottom:.2rem;color:#26215C;">Limpia el lente</div>
+        <div style="font-size:.74rem;color:#5A5680;line-height:1.4;">El 80% de las fotos borrosas es por lente sucio.</div>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#EEEDFE,#DDD9F8);border-radius:12px;padding:1.2rem;border:1.5px solid #DDD9F8;">
+      <div style="font-size:.87rem;font-weight:800;margin-bottom:.6rem;color:#3C3489;">Antes de publicar, verifica:</div>
+      <div style="font-size:.84rem;color:#26215C;line-height:2;">
+        ✅ Foto con buena luz y fondo limpio<br>
+        ✅ Nombre del producto claro<br>
+        ✅ Precio visible (o "escríbeme para precio")<br>
+        ✅ Cómo contactarte (número de WhatsApp)<br>
+        ✅ Un emoji o dos para llamar atención (sin exagerar)<br>
+        ✅ Texto corto: máximo 3-4 líneas
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER PDF -->
+  <div style="background:#26215C;padding:1.5rem 2.5rem;text-align:center;">
+    <div style="font-size:1.2rem;font-weight:800;color:white;margin-bottom:.3rem;">vox<span style="color:#7F77DD;">ly</span></div>
+    <div style="font-size:.75rem;color:#AFA9EC;">Creado por <strong style="color:#EEEDFE;">Voxly</strong> para la <strong style="color:#EEEDFE;">Escuela de Emprendimiento CDC San Blas</strong> · Bogotá 2026</div>
+  </div>
+
+</div>
+
 <!-- ===== FOOTER ===== -->
 <div class="footer">
   <div class="footer-logo">
@@ -943,7 +1719,7 @@ body {
 </div>
 
 <script>
-const TABS = ['intro','digital','ej1','ej2','ej3'];
+const TABS = ['intro','digital','ej1','ej2','ej3','recursos'];
 
 function go(id) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -955,74 +1731,83 @@ function go(id) {
 
 // WhatsApp
 const WA = {
-  chocolates: `🍫 ¿Buscas un regalo hecho con amor y 100% artesanal?
+  chocolates: `🍫 El regalo que derrite corazones (literal).
 
-Soy Alexandra de <span class="hl">Chocolates Chavita</span>. Hago bombones, galletas y postres de chocolate, todos hechos a mano y personalizados para tu ocasión.
+Soy Alexandra de <span class="hl">Chocolates Chavita</span>. Hago bombones, galletas y postres de chocolate, todos artesanales y personalizados.
 
-✨ Cada detalle es artesanal. Puedo personalizar la presentación como tú quieras.
+✨ Cada detalle es hecho a mano. Personalizo la presentación para tu ocasión especial.
 
 📲 Pide los tuyos al 3XX-XXXXXXX
 📍 San Blas, Bogotá`,
-  tejidos: `🧶 ¿Quieres algo tejido a mano, único y con historia?
 
-Soy Luz Marina de <span class="hl">Los tejidos de Luz</span>. Hago gorros, bufandas, bolsos y más, todo en crochet.
+  tejidos: `🧶 Tejido a mano, con tiempo, con alma.
 
-✨ Cada pieza es única — no hay dos iguales porque las hago a mano con dedicación.
+Soy Luz Marina de <span class="hl">Los tejidos de Luz</span>. Gorros, bufandas, bolsos y más, todo en crochet.
+
+✨ Cada pieza es única — ninguna se parece a otra porque las hago una por una.
 
 📲 Escríbeme al 3XX-XXXXXXX
 📍 San Blas, Bogotá`,
-  kehawi: `🩳 ¿Pantalonetas cómodas, bonitas y a buen precio?
+
+  kehawi: `🩳 ¿Pantalonetas cómodas, bonitas y que no se mojan?
 
 Soy Nelly de <span class="hl">KEHAWI</span>. Confecciono pantalonetas estampadas en tela antifluido, perfectas para el día a día o el deporte.
 
 ✨ Resistentes al agua, diseños originales, hechas en Colombia.
 
 📲 Pedidos al 3XX-XXXXXXX`,
-  elementales: `🌱 ¿Quieres darle vida y color a tu hogar?
+
+  elementales: `🌱 Tu casa necesita más verde. Yo te ayudo.
 
 Soy Paola de <span class="hl">Elementales vivero y decoración</span>. Plantas, materas y objetos decorativos para transformar cualquier espacio.
 
-✨ Te asesoro gratis para que elijas la planta perfecta.
+✨ Te asesoro gratis para que elijas la planta perfecta según la luz de tu casa.
 
 📲 Visítame o escríbeme al 3XX-XXXXXXX`,
-  pinateria: `🎉 ¿La fiesta de tu hijo se acerca y quieres una piñata increíble?
 
-Soy Glendys de <span class="hl">Ilusion'S Piñatería</span>. Piñatas 100% personalizadas del personaje o tema que quieras. También decoro y animo fiestas infantiles.
+  pinateria: `🎉 La piñata que tu hijo va a recordar toda la vida.
+
+Soy Glendys de <span class="hl">Ilusion'S Piñatería</span>. Piñatas 100% personalizadas del personaje que quieras. También decoro y animo fiestas infantiles.
 
 ✨ Tú la sueñas, yo la hago realidad.
 
 📲 Cotiza al 3XX-XXXXXXX`,
-  luxsany: `🧥 ¿Buscas chaquetas con estilo y calidad?
+
+  luxsany: `🧥 Una chaqueta que nadie más tiene.
 
 Soy Luz Dary de <span class="hl">Luxsany</span>. Fabrico chaquetas y prendas con diseños propios que no encuentras en tiendas.
 
-✨ Materiales de primera, diseño colombiano.
+✨ Materiales de primera, diseño colombiano, pieza única.
 
 📲 Pregunta por tallas y precios al 3XX-XXXXXXX`,
-  surifante: `🐾 ¿Tu peludo merece snacks saludables?
 
-Soy Yudy de <span class="hl">El surifante vida & arte</span>. Preparo snacks 100% artesanales y naturales para perros y gatos.
+  surifante: `🐾 Tu peludo también merece snacks naturales.
 
-✨ Sin químicos ni conservantes. Solo ingredientes que tu mascota va a amar.
+Soy Yudy de <span class="hl">El surifante vida & arte</span>. Snacks 100% artesanales y naturales para perros y gatos.
+
+✨ Sin químicos ni conservantes. Solo ingredientes buenos.
 
 📲 Haz tu pedido al 3XX-XXXXXXX`,
-  tortas: `🎂 ¿Tienes algo que celebrar?
 
-Soy Isis de <span class="hl">Tortas Tentación</span>. Preparo tortas y pasteles para cumpleaños, bautizos y cualquier celebración especial.
+  tortas: `🎂 ¿Cumpleaños a la vista?
 
-✨ Ingredientes frescos, hechas con cariño, al gusto que prefieras.
+Soy Isis de <span class="hl">Tortas Tentación</span>. Preparo tortas y pasteles para cumpleaños, bautizos y cualquier celebración.
+
+✨ Ingredientes frescos, sabor casero, al gusto que prefieras.
 
 📲 Cotiza tu torta al 3XX-XXXXXXX`,
-  nivela: `🕯️ ¿Quieres llenar tu espacio de aromas y buena energía?
 
-Soy Nicole de <span class="hl">Nivela</span>. Hago velas artesanales con aromas únicos, perfectas para regalar o para consentirte.
+  nivela: `🕯️ Una vela puede cambiar el ambiente de toda una casa.
 
-✨ Cada vela es hecha a mano con ingredientes de calidad.
+Soy Nicole de <span class="hl">Nivela</span>. Velas artesanales con aromas únicos, perfectas para regalar o para consentirte.
+
+✨ Hechas a mano, una por una, con ingredientes de calidad.
 
 📲 Escríbeme al 3XX-XXXXXXX`,
-  gordito: `🍔 ¿Se te antoja una hamburguesa con sabor de verdad?
 
-Soy Margelis de <span class="hl">Gordito Burguer</span>. Comida rápida preparada al momento con ingredientes frescos.
+  gordito: `🍔 Hamburguesa de verdad, no esas que parecen galleta.
+
+Soy Margelis de <span class="hl">Gordito Burguer</span>. Comida rápida preparada al momento, con ingredientes frescos.
 
 ✨ Porciones generosas, sabor casero, precio justo.
 
@@ -1034,6 +1819,60 @@ function updateWA() {
   const v = document.getElementById('waSelect').value;
   const p = document.getElementById('waPreview');
   p.innerHTML = v && WA[v] ? WA[v] : 'Selecciona un emprendimiento para ver el ejemplo...';
+}
+
+// Generador de PDF
+async function downloadPDF() {
+  const btn = document.getElementById('pdfBtn');
+  const original = btn.innerHTML;
+  btn.innerHTML = '⏳ Generando PDF...';
+  btn.disabled = true;
+
+  const el = document.getElementById('pdf-content');
+  // Hacer visible fuera de pantalla para que html2canvas pueda renderizar
+  el.style.display = 'block';
+
+  try {
+    const canvas = await html2canvas(el, {
+      scale: 1.8,
+      useCORS: true,
+      logging: false,
+      backgroundColor: '#ffffff',
+      width: 794
+    });
+
+    const imgData = canvas.toDataURL('image/jpeg', 0.93);
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+
+    const pageW = pdf.internal.pageSize.getWidth();   // 210 mm
+    const pageH = pdf.internal.pageSize.getHeight();  // 297 mm
+    const imgH  = (canvas.height * pageW) / canvas.width;
+
+    let posY = 0;
+    while (posY < imgH) {
+      if (posY > 0) pdf.addPage();
+      pdf.addImage(imgData, 'JPEG', 0, -posY, pageW, imgH);
+      posY += pageH;
+    }
+
+    pdf.save('Guia-Marketing-CDC-SanBlas-Voxly.pdf');
+  } catch (err) {
+    console.error(err);
+    alert('Hubo un error al generar el PDF. Intenta de nuevo.');
+  } finally {
+    el.style.display = 'none';
+    btn.innerHTML = original;
+    btn.disabled = false;
+  }
+}
+
+// Tabs de nivel dentro de Recursos
+function showLevel(id, ev) {
+  document.querySelectorAll('.level-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.level-tab').forEach(t => t.classList.remove('active'));
+  if (ev && ev.currentTarget) ev.currentTarget.classList.add('active');
 }
 
 // Validador
