@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing para Emprendedores — CDC San Blas</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Paleta Voxly */
+  --midnight: #26215C;
+  --deep:     #3C3489;
+  --core:     #534AB7;
+  --mid:      #7F77DD;
+  --light:    #AFA9EC;
+  --blanco:   #EEEDFE;
+
+  /* Semánticos (mantener verde/rojo para éxito/error) */
+  --verde:      #2E8B57;
+  --verde-soft: #D5F0E0;
+  --rojo-err:   #C0392B;
+  --rojo-soft:  #FFEBEE;
+
+  /* Neutros */
+  --page-bg:  #F7F6FF;
+  --card-bg:  #FFFFFF;
+  --gris-warm:#EEECFB;
+  --gris-text:#5A5680;
+  --negro:    var(--midnight);
+
+  --shadow-sm: 0 2px 8px rgba(38,33,92,0.07);
+  --shadow-md: 0 4px 20px rgba(38,33,92,0.11);
+  --shadow-lg: 0 8px 40px rgba(38,33,92,0.16);
+  --radius:    16px;
+  --radius-sm: 10px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--page-bg);
+  color: var(--midnight);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== HERO (dark) ===== */
+.hero {
+  background: var(--midnight);
+  background: linear-gradient(135deg, #1A1645 0%, var(--midnight) 50%, var(--deep) 100%);
+  padding: 2.5rem 1.5rem 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-deco {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--mid);
+}
+.hero-deco.d1 { width: 320px; height: 320px; top: -160px; right: -90px; opacity: .1; }
+.hero-deco.d2 { width: 200px; height: 200px; bottom: -100px; left: -50px; opacity: .08; }
+.hero-deco.d3 { width: 70px;  height: 70px;  top: 35px; left: 25px; opacity: .18; }
+.hero-content { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+
+/* Logo en el hero */
+.hero-logo {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin-bottom: 1.2rem;
+}
+.hero-logo img {
+  height: 52px;
+  width: auto;
+  display: block;
+}
+/* Fallback si no hay imagen: texto */
+.hero-logo-text {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: white;
+  letter-spacing: -.5px;
+}
+.hero-logo-text span { color: var(--mid); }
+.hero-logo-sub {
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-top: .15rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.12);
+  color: var(--blanco);
+  padding: .3rem .8rem;
+  border-radius: 20px;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  margin-bottom: .8rem;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,.15);
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 6vw, 3rem);
+  color: white;
+  line-height: 1.1;
+  font-weight: 900;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--mid);
+  display: block;
+}
+.hero-sub {
+  color: rgba(255,255,255,.78);
+  font-size: .95rem;
+  margin-top: .8rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ===== NAV ===== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--blanco);
+  border-bottom: 2px solid #DDD9F8;
+  padding: .8rem 1rem;
+  display: flex;
+  gap: .4rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .5rem 1rem;
+  border-radius: 25px;
+  border: none;
+  background: white;
+  color: var(--gris-text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+}
+.nav-btn:hover { color: var(--core); background: #FFF; box-shadow: var(--shadow-md); }
+.nav-btn.active {
+  background: var(--core);
+  color: white;
+  box-shadow: 0 4px 15px rgba(83,74,183,0.35);
+}
+.nav-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.08);
+  font-size: .72rem;
+  font-weight: 800;
+}
+.nav-btn.active .nav-num { background: rgba(255,255,255,0.25); }
+.nav-btn { position: relative; overflow: hidden; }
+.nav-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  width: 0; height: 2px;
+  background: var(--core);
+  transition: all .2s;
+  transform: translateX(-50%);
+}
+.nav-btn:hover::after { width: 60%; }
+.nav-btn.active::after { display: none; }
+
+/* ===== SECTIONS ===== */
+.section {
+  display: none;
+  padding: 1.8rem 1.2rem 3rem;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.section.active { display: block; animation: slideIn .35s ease; }
+@keyframes slideIn {
+  from { opacity:0; transform: translateY(12px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+.sec-header { margin-bottom: 1.5rem; }
+.sec-label {
+  display: inline-block;
+  font-size: .7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: .25rem .7rem;
+  border-radius: 15px;
+  margin-bottom: .5rem;
+}
+.sec-label.trad    { background: #E8E6FB; color: var(--deep); }
+.sec-label.digital { background: var(--blanco); color: var(--core); border: 1.5px solid var(--light); }
+.sec-label.practica{ background: var(--verde-soft); color: var(--verde); }
+
+.sec-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--midnight);
+  line-height: 1.2;
+}
+.sec-desc {
+  color: var(--gris-text);
+  font-size: .92rem;
+  margin-top: .4rem;
+  line-height: 1.55;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  margin-bottom: 1.2rem;
+  box-shadow: var(--shadow-sm);
+  border: 1.5px solid transparent;
+  transition: all .2s;
+}
+.card:hover { box-shadow: var(--shadow-md); }
+.card-accent { border-left: 4px solid var(--mid); }
+.card-green  { border-left: 4px solid var(--verde); }
+.card-blue   { border-left: 4px solid var(--core); }
+.card-core   { border-left: 4px solid var(--core); }
+
+.card h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: .4rem;
+  color: var(--midnight);
+}
+.card p {
+  font-size: .88rem;
+  color: var(--gris-text);
+  line-height: 1.55;
+}
+
+/* ===== CONCEPT BLOCKS ===== */
+.concept-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+@media(max-width:550px) { .concept-row { grid-template-columns: 1fr; } }
+.concept {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1.3rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s;
+  border: 1.5px solid var(--gris-warm);
+}
+.concept:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.concept-icon { font-size: 2.5rem; margin-bottom: .5rem; }
+.concept h4 { font-size: .95rem; font-weight: 800; margin-bottom: .3rem; color: var(--midnight); }
+.concept p { font-size: .82rem; color: var(--gris-text); line-height: 1.45; }
+
+/* ===== 4P GRID ===== */
+.p-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .8rem;
+  margin: 1.2rem 0;
+}
+@media(max-width:500px) { .p-grid { grid-template-columns: 1fr; } }
+.p-card {
+  border-radius: var(--radius-sm);
+  padding: 1.1rem;
+  text-align: center;
+  transition: transform .2s;
+}
+.p-card:hover { transform: scale(1.03); }
+.p-card.p1 { background: #EAE8FB; }
+.p-card.p2 { background: #DDD9F8; }
+.p-card.p3 { background: #E8E6FB; }
+.p-card.p4 { background: var(--blanco); }
+.p-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.p1 .p-letter { color: var(--core); }
+.p2 .p-letter { color: var(--deep); }
+.p3 .p-letter { color: var(--mid); }
+.p4 .p-letter { color: var(--midnight); }
+.p-card h5 { font-size: .85rem; margin: .3rem 0 .2rem; font-weight: 700; color: var(--midnight); }
+.p-card p  { font-size: .78rem; color: var(--gris-text); }
+
+/* ===== VS BLOCK ===== */
+.vs-container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: .8rem;
+  align-items: center;
+  margin: 1.2rem 0;
+}
+@media(max-width:500px) {
+  .vs-container { grid-template-columns: 1fr; }
+  .vs-divider { display: none; }
+}
+.vs-side {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-sm);
+  border: 1.5px solid var(--gris-warm);
+}
+.vs-divider {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--core);
+}
+.vs-side h4 { font-size: .9rem; font-weight: 800; margin-bottom: .5rem; color: var(--midnight); }
+.vs-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .4rem;
+  font-size: .82rem;
+  color: var(--gris-text);
+  padding: .25rem 0;
+}
+.vs-item span { flex-shrink: 0; }
+
+/* ===== EXAMPLE / EXERCISE ===== */
+.example {
+  background: var(--gris-warm);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  margin: .8rem 0;
+}
+.example.good { border-left: 4px solid var(--verde); }
+.example.bad  { border-left: 4px solid var(--rojo-err); }
+.ex-label {
+  font-size: .7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: .3rem;
+}
+.ex-label.good { color: var(--verde); }
+.ex-label.bad  { color: var(--rojo-err); }
+.ex-text { font-size: .86rem; line-height: 1.5; color: var(--midnight); }
+
+.formula-box {
+  background: #E8E6FB;
+  border: 2px dashed var(--mid);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  margin: .8rem 0;
+  font-size: .9rem;
+  line-height: 1.6;
+  color: var(--midnight);
+}
+
+/* ===== VALIDADOR DE FÓRMULA ===== */
+.validator-zone {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  margin: 1.2rem 0;
+  box-shadow: var(--shadow-sm);
+  border: 2px solid #DDD9F8;
+}
+.validator-zone h4 {
+  color: var(--core);
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: .3rem;
+}
+.validator-zone > p {
+  font-size: .84rem;
+  color: var(--gris-text);
+  margin-bottom: 1rem;
+}
+.validator-fields {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  margin-bottom: 1rem;
+}
+.v-field label {
+  display: block;
+  font-size: .75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--gris-text);
+  margin-bottom: .3rem;
+}
+.v-field input {
+  width: 100%;
+  padding: .65rem 1rem;
+  border: 2px solid var(--gris-warm);
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .9rem;
+  background: var(--page-bg);
+  transition: border-color .2s;
+  color: var(--midnight);
+}
+.v-field input:focus { outline: none; border-color: var(--core); background: white; }
+.v-field input.filled { border-color: var(--verde); }
+.v-field input.empty  { border-color: var(--rojo-err); }
+
+.v-btn {
+  width: 100%;
+  padding: .75rem;
+  background: var(--core);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .95rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all .2s;
+  margin-bottom: 1rem;
+}
+.v-btn:hover { background: var(--deep); transform: translateY(-1px); box-shadow: 0 4px 15px rgba(83,74,183,0.35); }
+
+.v-result { display: none; border-radius: var(--radius-sm); padding: 1rem; font-size: .9rem; line-height: 1.65; }
+.v-result.show { display: block; }
+.v-result.success { background: var(--verde-soft); border-left: 4px solid var(--verde); }
+.v-result.warning { background: #E8E6FB; border-left: 4px solid var(--mid); }
+.v-result.error   { background: var(--rojo-soft); border-left: 4px solid var(--rojo-err); }
+.v-result .result-title {
+  font-weight: 800;
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: .4rem;
+}
+.v-result.success .result-title { color: var(--verde); }
+.v-result.warning .result-title { color: var(--deep); }
+.v-result.error   .result-title { color: var(--rojo-err); }
+.v-result .result-sentence {
+  background: white;
+  border-radius: 8px;
+  padding: .8rem;
+  margin: .6rem 0;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--midnight);
+}
+.v-result .result-tips p { font-size: .82rem; color: var(--midnight); padding: .2rem 0; }
+
+/* ===== WHATSAPP ===== */
+.wa-zone {
+  background: #E8E6FB;
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  margin: 1rem 0;
+  border: 1.5px solid #DDD9F8;
+}
+.wa-zone h4 { color: var(--core); font-weight: 800; margin-bottom: .8rem; }
+.wa-select {
+  width: 100%;
+  padding: .65rem 1rem;
+  border: 2px solid var(--light);
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .88rem;
+  font-weight: 600;
+  background: white;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  color: var(--midnight);
+}
+.wa-preview {
+  background: white;
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  font-size: .88rem;
+  line-height: 1.65;
+  min-height: 80px;
+  box-shadow: var(--shadow-sm);
+  white-space: pre-line;
+  color: var(--midnight);
+}
+.wa-preview .hl {
+  background: var(--blanco);
+  padding: 0 3px;
+  border-radius: 3px;
+  font-weight: 700;
+  color: var(--core);
+}
+
+/* ===== PHOTO TIPS ===== */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .8rem;
+  margin: 1rem 0;
+}
+@media(max-width:500px) { .photo-grid { grid-template-columns: repeat(2, 1fr); } }
+.photo-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  border: 1.5px solid var(--gris-warm);
+  transition: transform .2s;
+}
+.photo-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.photo-icon { font-size: 2rem; margin-bottom: .4rem; }
+.photo-card h5 { font-size: .82rem; margin-bottom: .2rem; font-weight: 700; color: var(--midnight); }
+.photo-card p  { font-size: .75rem; color: var(--gris-text); line-height: 1.4; }
+
+/* ===== CHECKLIST ===== */
+.check-list { list-style: none; margin: 1rem 0; }
+.check-list li {
+  padding: .65rem 0 .65rem 2rem;
+  position: relative;
+  font-size: .88rem;
+  border-bottom: 1px solid var(--gris-warm);
+  cursor: pointer;
+  transition: color .2s;
+  user-select: none;
+  color: var(--midnight);
+}
+.check-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 20px; height: 20px;
+  border: 2px solid var(--light);
+  border-radius: 5px;
+  transition: all .2s;
+}
+.check-list li.done { color: var(--verde); text-decoration: line-through; }
+.check-list li.done::before { background: var(--verde); border-color: var(--verde); }
+.check-list li.done::after {
+  content: '✓';
+  position: absolute;
+  left: 3px; top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-size: .75rem;
+  font-weight: 900;
+}
+
+/* ===== TIP CALLOUT ===== */
+.tip {
+  background: linear-gradient(135deg, var(--blanco), #DDD9F8);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  margin: 1rem 0;
+  border: 1.5px solid #DDD9F8;
+}
+.tip h4 { font-size: .9rem; font-weight: 800; margin-bottom: .3rem; color: var(--deep); }
+.tip p  { font-size: .84rem; color: var(--midnight); line-height: 1.5; opacity: .88; }
+
+/* FOOTER */
+.footer {
+  background: var(--midnight);
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: .78rem;
+  color: var(--light);
+}
+.footer-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin-bottom: .6rem;
+}
+.footer-logo img { height: 32px; width: auto; }
+.footer-logo-text {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: white;
+}
+.footer-logo-text span { color: var(--mid); }
+.footer strong { color: var(--blanco); }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-deco d1"></div>
+  <div class="hero-deco d2"></div>
+  <div class="hero-deco d3"></div>
+  <div class="hero-content">
+
+    <!-- Logo Voxly (versión oscura) -->
+    <div class="hero-logo">
+      <img src="logo-voxly-dark.png" alt="Voxly"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+      <div style="display:none;">
+        <div class="hero-logo-text">vox<span>ly</span></div>
+        <div class="hero-logo-sub">Tech · IA · Marketing</div>
+      </div>
+    </div>
+
+    <div class="hero-badge">Escuela de Emprendimiento · CDC San Blas</div>
+    <h1>Marketing <em>para tu negocio</em></h1>
+    <p class="hero-sub">Del marketing tradicional al digital: aprende a vender más usando las herramientas que ya tienes en tu celular.</p>
+  </div>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="go('intro')"><span class="nav-num">1</span> Marketing</button>
+  <button class="nav-btn" onclick="go('digital')"><span class="nav-num">2</span> Digital</button>
+  <button class="nav-btn" onclick="go('ej1')"><span class="nav-num">3</span> Mi Cliente</button>
+  <button class="nav-btn" onclick="go('ej2')"><span class="nav-num">4</span> WhatsApp</button>
+  <button class="nav-btn" onclick="go('ej3')"><span class="nav-num">5</span> Vitrina</button>
+</nav>
+
+<!-- ============ 1. MARKETING ============ -->
+<div class="section active" id="intro">
+  <div class="sec-header">
+    <div class="sec-label trad">Parte 1</div>
+    <h2 class="sec-title">¿Qué es Marketing?</h2>
+    <p class="sec-desc">No es solo publicidad. Es entender qué necesita tu cliente y cómo contárselo.</p>
+  </div>
+
+  <div class="card card-accent">
+    <h3>Marketing en una frase</h3>
+    <p>"Marketing es lograr que la persona correcta se entere de que tú tienes lo que ella necesita."</p>
+    <p style="margin-top:.5rem;">No es manipular, no es engañar. Es <strong>conectar</strong> tu producto con quien lo necesita.</p>
+  </div>
+
+  <h3 style="margin:1.2rem 0 .5rem; font-size:1rem; color:var(--midnight);">Las 4P del Marketing</h3>
+  <p style="font-size:.85rem; color:var(--gris-text); margin-bottom:.5rem;">Todo negocio, grande o pequeño, tiene estos 4 elementos:</p>
+
+  <div class="p-grid">
+    <div class="p-card p1">
+      <div class="p-letter">P</div>
+      <h5>Producto</h5>
+      <p>¿Qué vendes? ¿Qué problema resuelve?</p>
+    </div>
+    <div class="p-card p2">
+      <div class="p-letter">P</div>
+      <h5>Precio</h5>
+      <p>¿Cuánto cobras? ¿Es justo para tu cliente y para ti?</p>
+    </div>
+    <div class="p-card p3">
+      <div class="p-letter">P</div>
+      <h5>Plaza</h5>
+      <p>¿Dónde vendes? ¿Tu barrio, ferias, por WhatsApp?</p>
+    </div>
+    <div class="p-card p4">
+      <div class="p-letter">P</div>
+      <h5>Promoción</h5>
+      <p>¿Cómo se entera la gente? ¿Voz a voz, redes, volantes?</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <h4>Ejemplo: Chocolates Chavita</h4>
+    <p><strong>Producto:</strong> Bombones, galletas y postres artesanales de chocolate · <strong>Precio:</strong> Competitivo para regalos · <strong>Plaza:</strong> San Blas, ferias locales, WhatsApp · <strong>Promoción:</strong> Voz a voz y estados de WhatsApp</p>
+  </div>
+
+  <div class="card">
+    <h3>¿Por qué importa esto para MI negocio?</h3>
+    <p>Muchos emprendedores tienen un gran producto pero pocas ventas. ¿Por qué? Porque les falta trabajar las otras 3 P: no tienen claro su precio, no saben dónde encontrar clientes, o nadie sabe que existen.</p>
+    <p style="margin-top:.5rem;"><strong>El marketing no es un gasto, es una inversión.</strong> Y la buena noticia es que hoy se puede hacer gratis.</p>
+  </div>
+</div>
+
+<!-- ============ 2. MARKETING DIGITAL ============ -->
+<div class="section" id="digital">
+  <div class="sec-header">
+    <div class="sec-label digital">Parte 2</div>
+    <h2 class="sec-title">Del volante al celular</h2>
+    <p class="sec-desc">Marketing digital es hacer lo mismo de siempre, pero usando herramientas que ya tienes en el bolsillo.</p>
+  </div>
+
+  <div class="vs-container">
+    <div class="vs-side">
+      <h4>Marketing Tradicional</h4>
+      <div class="vs-item"><span>📰</span> Volantes y tarjetas</div>
+      <div class="vs-item"><span>📢</span> Perifoneo</div>
+      <div class="vs-item"><span>🗣️</span> Voz a voz presencial</div>
+      <div class="vs-item"><span>🏪</span> Vitrina física</div>
+      <div class="vs-item"><span>💰</span> Cuesta plata</div>
+    </div>
+    <div class="vs-divider">VS</div>
+    <div class="vs-side" style="border: 2px solid #DDD9F8;">
+      <h4 style="color:var(--core);">Marketing Digital</h4>
+      <div class="vs-item"><span>📱</span> Estados de WhatsApp</div>
+      <div class="vs-item"><span>📸</span> Publicaciones en Facebook</div>
+      <div class="vs-item"><span>💬</span> Mensajes directos</div>
+      <div class="vs-item"><span>🌐</span> Tu perfil es tu vitrina</div>
+      <div class="vs-item"><span>🆓</span> ¡Es GRATIS!</div>
+    </div>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Las 3 herramientas que ya tienes</h3>
+    <p>No necesitas Instagram, TikTok ni una página web para empezar. Con estas 3 cosas puedes vender más desde mañana:</p>
+  </div>
+
+  <div class="concept-row">
+    <div class="concept">
+      <div class="concept-icon">💬</div>
+      <h4>WhatsApp</h4>
+      <p>Estados, listas de difusión, catálogo de WhatsApp Business. Tu herramienta #1.</p>
+    </div>
+    <div class="concept">
+      <div class="concept-icon">👥</div>
+      <h4>Facebook</h4>
+      <p>Grupos del barrio, Marketplace, tu página personal. La red más usada en Colombia.</p>
+    </div>
+  </div>
+  <div class="concept" style="max-width:300px; margin: 0 auto;">
+    <div class="concept-icon">📷</div>
+    <h4>Tu cámara del celular</h4>
+    <p>Fotos y videos cortos. Con buena luz y un fondo limpio, compites con cualquiera.</p>
+  </div>
+
+  <div class="tip" style="margin-top:1.2rem;">
+    <h4>Dato clave</h4>
+    <p>En Colombia, más del 95% de las personas con celular usan WhatsApp. Tu cliente ya está ahí. Solo tienes que aprender a hablarle bien.</p>
+  </div>
+
+  <div class="card">
+    <h3>¿Tradicional o Digital? ¡Los dos!</h3>
+    <p>El marketing tradicional no desaparece. El voz a voz sigue siendo el más poderoso. Pero el digital lo <strong>amplifica</strong>: una clienta satisfecha puede recomendarte a 200 contactos en sus estados de WhatsApp en vez de contarle solo a 3 vecinas.</p>
+  </div>
+</div>
+
+<!-- ============ 3. MI CLIENTE ============ -->
+<div class="section" id="ej1">
+  <div class="sec-header">
+    <div class="sec-label practica">Ejercicio 1</div>
+    <h2 class="sec-title">Mi Cliente en Una Frase</h2>
+    <p class="sec-desc">Si no sabes a quién le vendes, no puedes venderle bien a nadie.</p>
+  </div>
+
+  <div class="card card-green">
+    <h3>¿Por qué definir tu cliente ideal?</h3>
+    <p>Cuando dices "le vendo a todo el mundo", tu mensaje se vuelve genérico y no le llega a nadie con fuerza. Cuando sabes exactamente quién es tu cliente, puedes hablarle directo al corazón.</p>
+  </div>
+
+  <div class="formula-box">
+    <strong>La fórmula:</strong><br>
+    "Mi cliente ideal es <strong>[tipo de persona]</strong> que busca <strong>[qué necesita]</strong> para <strong>[en qué momento o situación]</strong>"
+  </div>
+
+  <div class="example good">
+    <div class="ex-label good">Ejemplo — Ilusion'S Piñatería</div>
+    <p class="ex-text">"Mi cliente ideal son <strong>mamás y papás de niños de 3 a 10 años</strong> que buscan <strong>una piñata personalizada y única</strong> para <strong>la fiesta de cumpleaños de sus hijos</strong>."</p>
+  </div>
+
+  <div class="example good">
+    <div class="ex-label good">Ejemplo — Luxsany (chaquetas)</div>
+    <p class="ex-text">"Mi cliente ideal son <strong>mujeres de 25 a 45 años</strong> que buscan <strong>una chaqueta bonita, de calidad y diferente</strong> para <strong>verse bien a diario sin gastar de más</strong>."</p>
+  </div>
+
+  <div class="example good">
+    <div class="ex-label good">Ejemplo — El surifante vida & arte</div>
+    <p class="ex-text">"Mi cliente ideal son <strong>dueños de mascotas que cuidan la alimentación de sus peludos</strong> y buscan <strong>snacks naturales y sin químicos</strong> para <strong>premiarlos o complementar su dieta</strong>."</p>
+  </div>
+
+  <div class="example bad">
+    <div class="ex-label bad">Así NO funciona</div>
+    <p class="ex-text">"Le vendo a todo el mundo" — Si le hablas a todos, no le hablas a nadie.</p>
+  </div>
+
+  <!-- VALIDADOR -->
+  <div class="validator-zone">
+    <h4>Valida tu fórmula ✍️</h4>
+    <p>Completa los tres campos y te diremos si tu cliente ideal está bien definido.</p>
+    <div class="validator-fields">
+      <div class="v-field">
+        <label>¿Qué tipo de persona es tu cliente?</label>
+        <input type="text" id="v1" placeholder="Ej: mamás con hijos entre 5 y 12 años" oninput="clearResult()" />
+      </div>
+      <div class="v-field">
+        <label>¿Qué busca o necesita?</label>
+        <input type="text" id="v2" placeholder="Ej: una torta personalizada y deliciosa" oninput="clearResult()" />
+      </div>
+      <div class="v-field">
+        <label>¿En qué momento o situación?</label>
+        <input type="text" id="v3" placeholder="Ej: para celebrar el cumpleaños de su hijo" oninput="clearResult()" />
+      </div>
+    </div>
+    <button class="v-btn" onclick="validateFormula()">Validar mi fórmula</button>
+    <div class="v-result" id="vResult"></div>
+  </div>
+</div>
+
+<!-- ============ 4. WHATSAPP ============ -->
+<div class="section" id="ej2">
+  <div class="sec-header">
+    <div class="sec-label practica">Ejercicio 2</div>
+    <h2 class="sec-title">Mi Mensaje de WhatsApp Perfecto</h2>
+    <p class="sec-desc">WhatsApp es tu herramienta de ventas más poderosa. Aprendamos a usarla bien.</p>
+  </div>
+
+  <div class="card card-green">
+    <h3>Las 4 partes de un mensaje que vende</h3>
+    <p>Un buen mensaje de WhatsApp tiene esta estructura:</p>
+    <div style="margin-top:.7rem;">
+      <p><strong>1. Gancho</strong> — Una pregunta o frase que atrape la atención</p>
+      <p><strong>2. Oferta</strong> — Qué vendes, en pocas palabras</p>
+      <p><strong>3. Diferencial</strong> — Por qué comprarte a TI y no a otro</p>
+      <p><strong>4. Acción</strong> — Cómo contactarte</p>
+    </div>
+  </div>
+
+  <div class="wa-zone">
+    <h4>Generador de ejemplos en vivo</h4>
+    <p style="font-size:.84rem; color:var(--gris-text); margin-bottom:.7rem;">Selecciona un emprendimiento para ver cómo se aplica:</p>
+    <select class="wa-select" id="waSelect" onchange="updateWA()">
+      <option value="">— Elige un emprendimiento —</option>
+      <option value="chocolates">🍫 Chocolates Chavita</option>
+      <option value="tejidos">🧶 Los tejidos de Luz</option>
+      <option value="kehawi">🩳 KEHAWI</option>
+      <option value="elementales">🌱 Elementales vivero</option>
+      <option value="pinateria">🎉 Ilusion'S Piñatería</option>
+      <option value="luxsany">🧥 Luxsany</option>
+      <option value="surifante">🐾 El surifante vida & arte</option>
+      <option value="tortas">🎂 Tortas Tentación</option>
+      <option value="nivela">🕯️ Nivela (velas)</option>
+      <option value="gordito">🍔 Gordito Burguer</option>
+    </select>
+    <div class="wa-preview" id="waPreview">Selecciona un emprendimiento para ver el ejemplo...</div>
+  </div>
+
+  <div class="example bad">
+    <div class="ex-label bad">Mensaje que NO vende</div>
+    <p class="ex-text">"Hola vendo tortas hagan sus pedidos gracias" — Sin gancho, sin diferencial, sin emoción. Se pierde entre 100 mensajes iguales.</p>
+  </div>
+
+  <div class="card" style="background: var(--blanco); border: 1.5px solid #DDD9F8;">
+    <h3>¡Tu turno! ✍️</h3>
+    <p>Escribe tu propio mensaje de WhatsApp con las 4 partes. Si quieren, lo pueden escribir en su celular ahora mismo y publicarlo como estado hoy.</p>
+  </div>
+</div>
+
+<!-- ============ 5. VITRINA ============ -->
+<div class="section" id="ej3">
+  <div class="sec-header">
+    <div class="sec-label practica">Ejercicio 3</div>
+    <h2 class="sec-title">Mi Vitrina Digital</h2>
+    <p class="sec-desc">Tu celular es tu vitrina. Aprende a mostrar tus productos como un profesional sin gastar un peso.</p>
+  </div>
+
+  <div class="card card-green">
+    <h3>5 tips para mejores fotos con tu celular</h3>
+    <p>No necesitas una cámara costosa ni ser fotógrafo. Solo necesitas estos trucos:</p>
+  </div>
+
+  <div class="photo-grid">
+    <div class="photo-card">
+      <div class="photo-icon">☀️</div>
+      <h5>Luz natural</h5>
+      <p>Siempre junto a una ventana. Nunca uses el flash.</p>
+    </div>
+    <div class="photo-card">
+      <div class="photo-icon">🧹</div>
+      <h5>Fondo limpio</h5>
+      <p>Una tela blanca, una mesa despejada o una pared lisa.</p>
+    </div>
+    <div class="photo-card">
+      <div class="photo-icon">📐</div>
+      <h5>Acércate</h5>
+      <p>Que el producto llene la foto. Nada de fotos lejanas.</p>
+    </div>
+    <div class="photo-card">
+      <div class="photo-icon">🤳</div>
+      <h5>En uso</h5>
+      <p>Alguien usándolo, comiéndolo o decorando con él.</p>
+    </div>
+    <div class="photo-card">
+      <div class="photo-icon">📱</div>
+      <h5>Limpia el lente</h5>
+      <p>Suena tonto pero el 80% de las fotos borrosas es por un lente sucio.</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <h4>Ejemplo: Rosas eternas Patricia</h4>
+    <p>En vez de publicar solo "vendo rosas", podría mostrar un ramo junto a una ventana con luz natural y escribir: "Ramos de rosas eternas desde $XX.000 — el regalo que nunca se marchita 🌹" con su número de WhatsApp.</p>
+  </div>
+  <div class="tip">
+    <h4>Ejemplo: Saúl marquetería</h4>
+    <p>Un video de 15 segundos del proceso de armado, luego la foto del producto terminado: "Hecho a mano en madera y MDF. Pide el tuyo personalizado." Eso genera confianza y curiosidad.</p>
+  </div>
+
+  <div class="card">
+    <h3>Checklist: ¿Tu publicación está lista? ✅</h3>
+    <p>Antes de publicar, revisa que tenga todo (toca cada uno):</p>
+    <ul class="check-list" id="checklist">
+      <li onclick="this.classList.toggle('done')">Foto con buena luz y fondo limpio</li>
+      <li onclick="this.classList.toggle('done')">Nombre del producto claro</li>
+      <li onclick="this.classList.toggle('done')">Precio visible (o "escríbeme para precio")</li>
+      <li onclick="this.classList.toggle('done')">Cómo contactarte (número de WhatsApp)</li>
+      <li onclick="this.classList.toggle('done')">Un emoji o dos para llamar atención (sin exagerar)</li>
+      <li onclick="this.classList.toggle('done')">Texto corto: máximo 3-4 líneas</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <div class="footer-logo">
+    <img src="logo-voxly-dark.png" alt="Voxly"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline'">
+    <span style="display:none;" class="footer-logo-text">vox<span>ly</span></span>
+  </div>
+  <p>Creado por <strong>Voxly</strong> para la <strong>Escuela de Emprendimiento CDC San Blas</strong> · Bogotá 2026</p>
+</div>
+
+<script>
+const TABS = ['intro','digital','ej1','ej2','ej3'];
+
+function go(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = TABS.indexOf(id);
+  document.querySelectorAll('.nav-btn').forEach((b,i) => b.classList.toggle('active', i === idx));
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// WhatsApp
+const WA = {
+  chocolates: `🍫 ¿Buscas un regalo hecho con amor y 100% artesanal?
+
+Soy Alexandra de <span class="hl">Chocolates Chavita</span>. Hago bombones, galletas y postres de chocolate, todos hechos a mano y personalizados para tu ocasión.
+
+✨ Cada detalle es artesanal. Puedo personalizar la presentación como tú quieras.
+
+📲 Pide los tuyos al 3XX-XXXXXXX
+📍 San Blas, Bogotá`,
+  tejidos: `🧶 ¿Quieres algo tejido a mano, único y con historia?
+
+Soy Luz Marina de <span class="hl">Los tejidos de Luz</span>. Hago gorros, bufandas, bolsos y más, todo en crochet.
+
+✨ Cada pieza es única — no hay dos iguales porque las hago a mano con dedicación.
+
+📲 Escríbeme al 3XX-XXXXXXX
+📍 San Blas, Bogotá`,
+  kehawi: `🩳 ¿Pantalonetas cómodas, bonitas y a buen precio?
+
+Soy Nelly de <span class="hl">KEHAWI</span>. Confecciono pantalonetas estampadas en tela antifluido, perfectas para el día a día o el deporte.
+
+✨ Resistentes al agua, diseños originales, hechas en Colombia.
+
+📲 Pedidos al 3XX-XXXXXXX`,
+  elementales: `🌱 ¿Quieres darle vida y color a tu hogar?
+
+Soy Paola de <span class="hl">Elementales vivero y decoración</span>. Plantas, materas y objetos decorativos para transformar cualquier espacio.
+
+✨ Te asesoro gratis para que elijas la planta perfecta.
+
+📲 Visítame o escríbeme al 3XX-XXXXXXX`,
+  pinateria: `🎉 ¿La fiesta de tu hijo se acerca y quieres una piñata increíble?
+
+Soy Glendys de <span class="hl">Ilusion'S Piñatería</span>. Piñatas 100% personalizadas del personaje o tema que quieras. También decoro y animo fiestas infantiles.
+
+✨ Tú la sueñas, yo la hago realidad.
+
+📲 Cotiza al 3XX-XXXXXXX`,
+  luxsany: `🧥 ¿Buscas chaquetas con estilo y calidad?
+
+Soy Luz Dary de <span class="hl">Luxsany</span>. Fabrico chaquetas y prendas con diseños propios que no encuentras en tiendas.
+
+✨ Materiales de primera, diseño colombiano.
+
+📲 Pregunta por tallas y precios al 3XX-XXXXXXX`,
+  surifante: `🐾 ¿Tu peludo merece snacks saludables?
+
+Soy Yudy de <span class="hl">El surifante vida & arte</span>. Preparo snacks 100% artesanales y naturales para perros y gatos.
+
+✨ Sin químicos ni conservantes. Solo ingredientes que tu mascota va a amar.
+
+📲 Haz tu pedido al 3XX-XXXXXXX`,
+  tortas: `🎂 ¿Tienes algo que celebrar?
+
+Soy Isis de <span class="hl">Tortas Tentación</span>. Preparo tortas y pasteles para cumpleaños, bautizos y cualquier celebración especial.
+
+✨ Ingredientes frescos, hechas con cariño, al gusto que prefieras.
+
+📲 Cotiza tu torta al 3XX-XXXXXXX`,
+  nivela: `🕯️ ¿Quieres llenar tu espacio de aromas y buena energía?
+
+Soy Nicole de <span class="hl">Nivela</span>. Hago velas artesanales con aromas únicos, perfectas para regalar o para consentirte.
+
+✨ Cada vela es hecha a mano con ingredientes de calidad.
+
+📲 Escríbeme al 3XX-XXXXXXX`,
+  gordito: `🍔 ¿Se te antoja una hamburguesa con sabor de verdad?
+
+Soy Margelis de <span class="hl">Gordito Burguer</span>. Comida rápida preparada al momento con ingredientes frescos.
+
+✨ Porciones generosas, sabor casero, precio justo.
+
+📲 Pide la tuya al 3XX-XXXXXXX
+📍 San Blas, Bogotá`
+};
+
+function updateWA() {
+  const v = document.getElementById('waSelect').value;
+  const p = document.getElementById('waPreview');
+  p.innerHTML = v && WA[v] ? WA[v] : 'Selecciona un emprendimiento para ver el ejemplo...';
+}
+
+// Validador
+function clearResult() {
+  const r = document.getElementById('vResult');
+  r.className = 'v-result';
+  r.innerHTML = '';
+}
+
+function validateFormula() {
+  const f1 = document.getElementById('v1').value.trim();
+  const f2 = document.getElementById('v2').value.trim();
+  const f3 = document.getElementById('v3').value.trim();
+  const r  = document.getElementById('vResult');
+
+  document.getElementById('v1').className = f1.length >= 5 ? 'filled' : 'empty';
+  document.getElementById('v2').className = f2.length >= 5 ? 'filled' : 'empty';
+  document.getElementById('v3').className = f3.length >= 5 ? 'filled' : 'empty';
+
+  if (!f1 && !f2 && !f3) {
+    r.className = 'v-result error show';
+    r.innerHTML = `<div class="result-title">Campos vacíos</div>
+      <p>Completa los tres campos para validar tu fórmula. ¡Tú puedes!</p>`;
+    return;
+  }
+
+  const filled = [f1, f2, f3].filter(x => x.length >= 5).length;
+  const genericWords = ['todo el mundo','todos','cualquier persona','cualquiera','todo tipo','todas las personas'];
+  const isGeneric = genericWords.some(w => (f1+f2+f3).toLowerCase().includes(w));
+  const sentence = `"Mi cliente ideal es <strong>${f1||'___'}</strong> que busca <strong>${f2||'___'}</strong> para <strong>${f3||'___'}</strong>."`;
+
+  if (filled === 3 && !isGeneric) {
+    r.className = 'v-result success show';
+    r.innerHTML = `<div class="result-title">¡Excelente definición!</div>
+      <div class="result-sentence">${sentence}</div>
+      <div class="result-tips">
+        <p>Tu cliente está bien definido. Ahora cada mensaje que escribas, foto que publiques y producto que ofrezcas debe hablarle directamente a esa persona.</p>
+        <p style="margin-top:.4rem;">Guarda esta frase y úsala cada vez que vayas a crear contenido para tu negocio.</p>
+      </div>`;
+  } else if (filled >= 1 && isGeneric) {
+    r.className = 'v-result warning show';
+    r.innerHTML = `<div class="result-title">Demasiado general</div>
+      <div class="result-sentence">${sentence}</div>
+      <div class="result-tips">
+        <p>Usar frases como "todo el mundo" hace que tu mensaje no le llegue a nadie con fuerza.</p>
+        <p style="margin-top:.4rem;">Intenta ser más específico: ¿qué edad tienen? ¿Son madres, jóvenes, dueños de mascota?</p>
+      </div>`;
+  } else if (filled >= 2) {
+    r.className = 'v-result warning show';
+    r.innerHTML = `<div class="result-title">Casi listo, falta un campo</div>
+      <div class="result-sentence">${sentence}</div>
+      <div class="result-tips">
+        <p>Vas bien, pero completa el campo que falta para tener una fórmula sólida.</p>
+      </div>`;
+  } else {
+    r.className = 'v-result error show';
+    r.innerHTML = `<div class="result-title">Necesitas más detalle</div>
+      <div class="result-sentence">${sentence}</div>
+      <div class="result-tips">
+        <p>Describe mejor a tu cliente: quién es, qué le duele, qué quiere lograr y en qué momento te necesita.</p>
+        <p style="margin-top:.4rem;">Mira los ejemplos de arriba para inspirarte.</p>
+      </div>`;
+  }
+}
+</script>
+</body>
+</html>
