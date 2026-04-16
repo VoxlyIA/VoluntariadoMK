@@ -133,13 +133,17 @@ body {
   z-index: 100;
   background: var(--blanco);
   border-bottom: 2px solid #DDD9F8;
-  padding: .8rem 1rem;
-  display: flex;
-  gap: .4rem;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  text-align: center;
 }
 .nav::-webkit-scrollbar { display: none; }
+.nav-inner {
+  display: inline-flex;
+  gap: .4rem;
+  padding: .8rem 1rem;
+  white-space: nowrap;
+}
 .nav-btn {
   flex-shrink: 0;
   display: flex;
@@ -631,11 +635,13 @@ body {
 
 <!-- ===== NAV ===== -->
 <nav class="nav">
-  <button class="nav-btn active" onclick="go('intro')"><span class="nav-num">1</span> Marketing</button>
-  <button class="nav-btn" onclick="go('digital')"><span class="nav-num">2</span> Digital</button>
-  <button class="nav-btn" onclick="go('ej1')"><span class="nav-num">3</span> Mi Cliente</button>
-  <button class="nav-btn" onclick="go('ej2')"><span class="nav-num">4</span> WhatsApp</button>
-  <button class="nav-btn" onclick="go('ej3')"><span class="nav-num">5</span> Vitrina</button>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="go('intro')"><span class="nav-num">1</span> Marketing</button>
+    <button class="nav-btn" onclick="go('digital')"><span class="nav-num">2</span> Digital</button>
+    <button class="nav-btn" onclick="go('ej1')"><span class="nav-num">3</span> Mi Cliente</button>
+    <button class="nav-btn" onclick="go('ej2')"><span class="nav-num">4</span> WhatsApp</button>
+    <button class="nav-btn" onclick="go('ej3')"><span class="nav-num">5</span> Vitrina</button>
+  </div>
 </nav>
 
 <!-- ============ 1. MARKETING ============ -->
